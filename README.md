@@ -23,6 +23,22 @@ macroduck check .
 macroduck test .
 ```
 
+## Try an unsigned build
+
+Push a `v*` tag to build the extension and attach the binaries to a GitHub Release. Download the native binary that matches your DuckDB version and platform. From the download directory, replace the filename below with the release asset's filename.
+
+```bash
+duckdb -unsigned -c "LOAD './macroduck_demo.duckdb_extension'; SELECT macro_hello('DuckDB');"
+```
+
+The query returns `Quaaaack, DuckDB!`.
+
+## Distribute a self-signed build
+
+For private distribution, set `publish_release: false` in `.github/workflows/ci.yml` and keep native builds enabled for tags. Add a release job that downloads the extension build artifacts and runs MacroDuck's packaging script with the extension name, DuckDB version, and target platforms. Set `DUCKDB_EXTENSION_SIGNING_PK` from an Actions secret containing your signing key. [MacroDuck packaging script](https://github.com/lexvicacom/macroduck/blob/main/examples/package_release.py)
+
+Host the packaged repository tree, including `.well-known/duckdb-extension-repo.json` with the public key. Users register the repository, install `macroduck_demo` from it, and run `LOAD macroduck_demo;`. DuckDB verifies the signature against the registered key. [DuckDB extension distribution](https://duckdb.org/docs/current/extensions/extension_distribution)
+
 ## Submit to DuckDB Community Extensions
 
 1. Commit and push the extension source and its updated `macroduck.toml` to your extension repository.
@@ -36,3 +52,11 @@ macroduck test .
 
 4. Review the generated descriptor, especially `repo.github` and `repo.ref`. Keep shared metadata in `macroduck.toml` and regenerate the descriptor from the commit you intend to submit whenever that metadata changes. The committed YAML is a snapshot and can drift if you edit the files independently.
 5. Commit the descriptor, push your submission branch to your fork, and open a pull request against `duckdb/community-extensions`. Once accepted, DuckDB builds and signs the extension for community distribution. See the [DuckDB publishing guide](https://duckdb.org/community_extensions/development#publishing).
+
+Once the extension is published, try it with:
+
+```sql
+INSTALL macroduck_demo FROM community;
+LOAD macroduck_demo;
+SELECT macro_hello('DuckDB');
+```
