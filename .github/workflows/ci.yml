@@ -6,6 +6,9 @@ on:
     tags: ['v*']
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
   extension:
     uses: lexvicacom/macroduck/.github/workflows/sql_extension.yml@main
@@ -13,6 +16,6 @@ jobs:
       extension_name: macroduck_demo
       macroduck_ref: main
       run_native_build: ${{ github.ref_type == 'tag' }}
-      # publish_release: true       # Attach binaries to GitHub Release (requires permissions: contents: write)
+      publish_release: true       # Attach binaries to GitHub Release (requires permissions: contents: write)
       # generate_description: true  # Emit commented description.yml artifact for community-extensions
       # Self-signing example: https://github.com/lexvicacom/macroduck/blob/main/examples/package_release.py
