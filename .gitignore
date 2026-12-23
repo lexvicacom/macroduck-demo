@@ -1,0 +1,5 @@
+build/
+duckdb/
+extension-ci-tools/
+*.duckdb
+*.duckdb.wal

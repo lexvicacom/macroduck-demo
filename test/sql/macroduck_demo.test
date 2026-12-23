@@ -1,0 +1,9 @@
+# name: test/sql/macroduck_demo.test
+# group: [macroduck_demo]
+
+require macroduck_demo
+
+query I
+SELECT macroduck_demo_hello('DuckDB');
+----
+Hello, DuckDB!
