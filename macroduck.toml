@@ -15,4 +15,4 @@ ref = "main"
 hello_world = """
 SELECT macroduck_demo_hello('world');
 """
-extended_description = "Demo of macroduck end to end"
+extended_description = "Demo of macroduck end to end. This extension alone simply verifies a community build works."

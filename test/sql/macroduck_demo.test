@@ -4,6 +4,6 @@
 require macroduck_demo
 
 query I
-SELECT macroduck_demo_hello('DuckDB');
+SELECT macro_hello('DuckDB');
 ----
-Hello, DuckDB!
+Quaaaack, DuckDB!
