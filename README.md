@@ -25,7 +25,7 @@ macroduck test .
 
 ## Try an unsigned build
 
-Push a `v*` tag to build the extension and attach the binaries to a GitHub Release. Download the native binary that matches your DuckDB version and platform. From the download directory, replace the filename below with the release asset's filename.
+Push a `v*` tag to build the extension and attach ZIP archives to a GitHub Release. Download the ZIP that matches your DuckDB version and platform, such as `macroduck_demo-v2.0.1-osx_arm64.zip`. Extract it and run the command from the directory containing `macroduck_demo.duckdb_extension`.
 
 ```bash
 duckdb -unsigned -c "LOAD './macroduck_demo.duckdb_extension'; SELECT macro_hello('DuckDB');"

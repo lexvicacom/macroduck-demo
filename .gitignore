@@ -3,3 +3,5 @@ duckdb/
 extension-ci-tools/
 *.duckdb
 *.duckdb.wal
+.vscode
+*.duckdb_extension
