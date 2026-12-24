@@ -1,6 +1,6 @@
 # macroduck_demo
 
-Demo of macroduck end to end
+Demo of [macroduck](../macroduck) end to end
 
 ## Develop and build
 
