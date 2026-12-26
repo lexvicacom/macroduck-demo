@@ -1,8 +1,8 @@
 # macroduck_demo
 
-Demo of [macroduck](https://github.com/lexvicacom/macroduck) end to end
+This extension is a demonstration of [macroduck](https://github.com/lexvicacom/macroduck), a packager for DuckDB macros, end to end. The idea is that you run `macroduck init...` and add your macro SQL to the `sql/` directory. No C++ knowledge is needed.
 
-## Sample macros
+## Included macros
 
 Clean up empty fields from a CSV before assigning a fallback.
 
@@ -28,7 +28,7 @@ ORDER BY dates.day;
 
 ## Develop and build
 
-Install the CLI on macOS (Apple Silicon) or Linux using `install.sh`.
+Install the macroduck CLI on macOS (Apple Silicon) or Linux:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/lexvicacom/macroduck/main/scripts/install.sh | bash
@@ -36,16 +36,20 @@ curl -fsSL https://raw.githubusercontent.com/lexvicacom/macroduck/main/scripts/i
 
 For Windows and other installation options, see the [MacroDuck instructions](https://github.com/lexvicacom/macroduck).
 
+You can get started by cloning this repo.
+
 1. Edit `sql/macros.sql` to define your macros. Update `test/sql/macroduck_demo.test` to exercise them.
 2. Customize `macroduck.toml` with your extension metadata, including your GitHub repository, maintainers, and SQL examples.
 3. Review `.github/workflows/ci.yml` and adjust the workflow settings for your repository. By default, CI validates and tests your macros and builds unsigned extension binaries when you push a `v*` tag.
 
-Run these commands from your extension checkout to validate and test your macros.
+Run these commands from your extension to validate and test your macros.
 
 ```bash
 macroduck check .
 macroduck test .
 ```
+
+You can get started with your own by running `macroduck init ...`. Again, check out the [MacroDuck instructions](https://github.com/lexvicacom/macroduck) and adding it as a GitHub repo. 
 
 ## Try an unsigned build
 
@@ -65,7 +69,7 @@ Host the packaged repository tree, including `.well-known/duckdb-extension-repo.
 
 ## Submit to DuckDB Community Extensions
 
-1. Commit and push the extension source and its updated `macroduck.toml` to your extension repository.
+1. Commit and push the extension source and its updated `macroduck.toml` to your extensions' repository.
 2. Fork [duckdb/community-extensions](https://github.com/duckdb/community-extensions), clone your fork, and create a submission branch.
 3. From the root of that branch's checkout, create the module directory and generate its descriptor. Replace `/path/to/your/extension` with the path to your separate extension checkout and `<extension-commit-sha>` with the SHA you pushed in step 1.
 
