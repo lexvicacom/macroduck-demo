@@ -2,6 +2,30 @@
 
 Demo of [macroduck](https://github.com/lexvicacom/macroduck) end to end
 
+## Sample macros
+
+Clean up empty fields from a CSV before assigning a fallback.
+
+```sql
+SELECT coalesce(blank_to_null('   '), 'Unknown') AS customer_name;
+```
+
+Calculate a conversion rate. `rate_pct` returns `NULL` when the denominator is zero.
+
+```sql
+SELECT rate_pct(7, 24, digits := 1) AS conversion_pct; -- 29.2
+```
+
+Include days with zero activity in a report. `date_spine` includes both endpoints.
+
+```sql
+WITH daily_orders(day, orders) AS (VALUES (DATE '2026-01-02', 7))
+SELECT dates.day, coalesce(daily_orders.orders, 0) AS orders
+FROM date_spine(DATE '2026-01-01', DATE '2026-01-03') AS dates
+LEFT JOIN daily_orders USING (day)
+ORDER BY dates.day;
+```
+
 ## Develop and build
 
 Install the CLI on macOS (Apple Silicon) or Linux using `install.sh`.
