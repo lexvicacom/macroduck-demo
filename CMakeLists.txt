@@ -8,8 +8,10 @@ endif()
 
 macroduck_sql_extension(
     NAME macroduck_demo
-    VERSION "0.1.0"
+    VERSION "0.4.0"
     DESCRIPTION "Demo of macroduck end to end"
     SQL_FILES
-    sql/macros.sql
+        sql/macros.sql
+        sql/scalar_macros.sql
+        sql/table_macros.sql
 )
