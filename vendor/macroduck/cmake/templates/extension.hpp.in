@@ -1,0 +1,17 @@
+// Vendored by macroduck 0.0.10 - https://github.com/lexvicacom/macroduck (MIT License)
+// Do not edit directly; update via `macroduck vendor`.
+
+#pragma once
+
+#include "duckdb/main/extension.hpp"
+
+namespace duckdb {
+
+class @MACRODUCK_CLASS_NAME@ final : public Extension {
+public:
+	void Load(ExtensionLoader &loader) override;
+	std::string Name() override;
+	std::string Version() const override;
+};
+
+} // namespace duckdb
